@@ -13,6 +13,15 @@ const create = async (req: Request, res: Response): Promise<Response> => {
   return res.status(201).json(productWithoutOrderId);
 };
 
+const list = async (req: Request, res: Response): Promise<Response> => {
+  const products = await productService.list();
+
+  if (products.length === 0) return res.status(200).json([]);
+
+  return res.status(200).json(products);
+};
+
 export default {
   create,
+  list,
 };
