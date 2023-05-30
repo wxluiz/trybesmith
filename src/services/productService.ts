@@ -1,19 +1,20 @@
 import { Product } from 'src/types/Product';
+import { ServiceResponse } from 'src/types/ServiceResponse';
 import ProductModel,
 { ProductInputtableTypes,
   ProductSequelizeModel,
 } from '../database/models/product.model';
 
-const create = async (product: ProductInputtableTypes): Promise<Product> => {
+const create = async (product: ProductInputtableTypes): Promise<ServiceResponse<Product>> => {
   const newProduct = await ProductModel.create(product);
 
-  return newProduct.dataValues;
+  return { status: 'CREATED', data: newProduct.dataValues };
 };
 
-const list = async (): Promise<ProductSequelizeModel[]> => {
+const list = async (): Promise<ServiceResponse<ProductSequelizeModel[]>> => {
   const products = await ProductModel.findAll();
 
-  return products;
+  return { status: 'OK', data: products };
 };
 
 export default {

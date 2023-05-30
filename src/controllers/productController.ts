@@ -8,17 +8,19 @@ const create = async (req: Request, res: Response): Promise<Response> => {
 
   const newProduct = await productService.create({ name, price, orderId });
 
-  const { orderId: order, ...productWithoutOrderId } = newProduct;
+  if (newProduct.status === 'CREATED') {
+    const { orderId: order, ...productWithoutOrderId } = newProduct.data;
+  
+    return res.status(201).json(productWithoutOrderId);
+  }
 
-  return res.status(201).json(productWithoutOrderId);
+  return res.status(500).json({ message: 'Algo deu errado' });
 };
 
 const list = async (req: Request, res: Response): Promise<Response> => {
   const products = await productService.list();
 
-  if (products.length === 0) return res.status(200).json([]);
-
-  return res.status(200).json(products);
+  return res.status(200).json(products.data);
 };
 
 export default {
